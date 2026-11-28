@@ -1,0 +1,145 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="dashboard-container">
+
+    <!-- HEADER -->
+    <div class="dashboard-header">
+        <h2>📊 Prediction Result</h2>
+        <p>Your image analysis result</p>
+    </div>
+
+    <!-- RESULT CARD -->
+    <div class="result-card">
+
+        <!-- IMAGE -->
+        <div class="result-image">
+            <img src="{{ url_for('static', filename='uploads/' + image) }}">
+        </div>
+
+        <!-- DETAILS -->
+        <div class="result-info">
+
+            <!-- RESULT NAME -->
+            <h2>{{ result }}</h2>
+
+            <!-- CONFIDENCE TEXT -->
+            <p class="confidence">
+                Confidence: <strong>{{ confidence }}%</strong>
+            </p>
+
+            <!-- 🔥 ANIMATED PROGRESS BAR -->
+            <div class="progress-bar">
+                <div class="progress" id="progressBar"></div>
+            </div>
+
+            <!-- ACTION BUTTONS -->
+            <div class="result-actions">
+                <a href="/dashboard" class="btn">⬅ Back to Dashboard</a>
+                <a href="/history" class="btn secondary">📜 View History</a>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- 🔥 BAR GRAPH SECTION -->
+    <div class="chart-container">
+        <h3>📊 Confidence Distribution</h3>
+        <canvas id="barChart"></canvas>
+    </div>
+
+</div>
+
+<!-- 🔥 STYLE -->
+<style>
+.progress-bar {
+    width: 100%;
+    height: 25px;
+    background: #ddd;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-top: 10px;
+}
+
+.progress {
+    height: 100%;
+    width: 0%;
+    border-radius: 20px;
+    transition: width 1.5s ease-in-out;
+}
+
+/* COLORS */
+.high { background: linear-gradient(90deg, #00c853, #64dd17); }
+.medium { background: linear-gradient(90deg, #ff9800, #ffc107); }
+.low { background: linear-gradient(90deg, #f44336, #e57373); }
+
+/* CHART */
+.chart-container {
+    margin-top: 40px;
+    max-width: 600px;
+}
+</style>
+
+<!-- 🔥 CHART JS -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<!-- 🔥 SCRIPT -->
+<script>
+    let confidence = {{ confidence }};
+    let bar = document.getElementById("progressBar");
+
+    // Color logic
+    if (confidence >= 75) {
+        bar.classList.add("high");
+    } else if (confidence >= 50) {
+        bar.classList.add("medium");
+    } else {
+        bar.classList.add("low");
+    }
+
+    // Animate progress bar
+    setTimeout(() => {
+        bar.style.width = confidence + "%";
+    }, 300);
+
+    // 🔥 BAR GRAPH DATA
+    const labels = {{ class_names | safe }};
+    const data = {{ probabilities | safe }};
+
+    new Chart(document.getElementById("barChart"), {
+        type: 'bar',
+        data: {
+            labels: labels,
+            datasets: [{
+                label: 'Confidence (%)',
+                data: data,
+                backgroundColor: [
+                    "#4CAF50", "#2196F3", "#FFC107",
+                    "#FF5722", "#9C27B0", "#00BCD4",
+                    "#8BC34A", "#E91E63", "#3F51B5", "#FF9800"
+                ],
+                borderRadius: 8
+            }]
+        },
+        options: {
+            responsive: true,
+            animation: {
+                duration: 1500
+            },
+            plugins: {
+                legend: {
+                    display: false
+                }
+            },
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    max: 100
+                }
+            }
+        }
+    });
+</script>
+
+{% endblock %}

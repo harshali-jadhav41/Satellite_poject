@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="dashboard-container">
+
+    <h2>📈 Model Accuracy Graph</h2>
+
+    <div style="margin-top:20px;">
+        <img src="{{ url_for('static', filename='accuracy_graph.png') }}" 
+             style="width:100%; max-width:700px; border-radius:10px;">
+    </div>
+
+    <br>
+    <a href="/dashboard" class="btn">⬅ Back to Dashboard</a>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Satellite Classification System</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <!-- Chart.js (Global use) -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <h2>🌍 Satellite System</h2>
+
+    <div class="nav-links">
+        <a href="/dashboard">Dashboard</a>
+        <a href="/history">History</a>
+        <a href="/accuracy">Accuracy Graph</a>
+        <a href="/confusion">Confusion Matrix</a>
+        <a href="/logout" onclick="return confirmLogout()">Logout</a>
+    </div>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="main-content">
+    {% block content %}{% endblock %}
+</div>
+
+<!-- FOOTER -->
+<footer style="text-align:center; padding:15px; color:white;">
+    <p>© 2026 Satellite Image Classification | MCA Project</p>
+</footer>
+
+<!-- JS -->
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+</html>

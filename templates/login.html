@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Login</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <!-- JS -->
+    <script defer src="{{ url_for('static', filename='js/script.js') }}"></script>
+</head>
+
+<body class="login-body">
+
+<div class="login-wrapper">
+    <div class="login-card">
+
+        <h2>Welcome Back 👋</h2>
+        <p class="subtitle">Login to continue your journey</p>
+
+        <form action="/login" method="POST">
+
+            <!-- ✅ EMAIL (FIXED) -->
+            <div class="input-group">
+                <input type="email" name="email" id="email" required>
+                <label>Email</label>
+            </div>
+
+            <!-- Password -->
+            <div class="input-group password-group">
+                <input type="password" name="password" id="password" required>
+                <label>Password</label>
+                <span class="toggle-password" onclick="togglePassword()">👁</span>
+            </div>
+
+            <!-- Options -->
+            <div class="options">
+                <label>
+                    <input type="checkbox" name="remember"> Remember Me
+                </label>
+                <a href="#">Forgot Password?</a>
+            </div>
+
+            <!-- Button -->
+            <button type="submit" id="loginBtn" onclick="showLoginLoading()">Login</button>
+
+        </form>
+
+        <p class="link">
+            Don't have an account?
+            <a href="/register">Register</a>
+        </p>
+
+    </div>
+</div>
+
+</body>
+</html>

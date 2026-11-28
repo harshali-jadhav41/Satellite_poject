@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="dashboard-container">
+
+    <!-- HEADER -->
+    <div class="dashboard-header">
+        <h2>📊 Confusion Matrix</h2>
+        <p>Model performance visualization</p>
+    </div>
+
+    <!-- CARD -->
+    <div class="card" style="text-align:center; padding:20px;">
+
+        <img src="{{ url_for('static', filename='confusion_matrix.png') }}" 
+             style="width:100%; max-width:700px; border-radius:10px; box-shadow:0 4px 10px rgba(0,0,0,0.2);">
+
+        <br><br>
+
+        <!-- BACK BUTTON -->
+        <a href="/dashboard" class="btn">⬅ Back to Dashboard</a>
+
+    </div>
+
+</div>
+
+{% endblock %}

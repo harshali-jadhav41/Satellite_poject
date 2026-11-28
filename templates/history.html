@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="dashboard-container">
+
+    <!-- HEADER -->
+    <div class="dashboard-header">
+        <h2>📊 My Prediction History</h2>
+        <p>Track all your previous predictions</p>
+    </div>
+
+    <!-- HISTORY CARDS -->
+    <div class="history-cards">
+
+        {% for row in data %}
+        <div class="history-card">
+
+            <!-- IMAGE -->
+            <img src="{{ url_for('static', filename='uploads/' + row[0]) }}" alt="image">
+
+            <!-- DETAILS -->
+            <div class="history-info">
+                <h3>{{ row[1] }}</h3>
+                <p><b>Confidence:</b> {{ row[2] }}%</p>
+                <p class="date">{{ row[3] }}</p>
+            </div>
+
+        </div>
+        {% endfor %}
+
+        <!-- IF NO DATA -->
+        {% if data|length == 0 %}
+        <p style="text-align:center; color:gray;">No history available</p>
+        {% endif %}
+
+    </div>
+
+</div>
+
+{% endblock %}

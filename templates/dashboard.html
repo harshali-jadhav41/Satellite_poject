@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="dashboard-container">
+
+    <!-- HEADER -->
+    <div class="dashboard-header">
+        <h2>Satellite Analytics Dashboard 🚀</h2>
+        <p>Welcome, {{ name }}</p>
+    </div>
+
+    <!-- CARDS -->
+    <div class="cards">
+        <div class="card">
+            <h3>Total Predictions</h3>
+            <p>{{ total_predictions }}</p>
+        </div>
+
+        <div class="card">
+            <h3>Accuracy</h3>
+            <p>{{ accuracy }}%</p>
+        </div>
+
+        <div class="card">
+            <h3>Last Result</h3>
+            <p>{{ last_result }}</p>
+        </div>
+
+        <div class="card">
+            <h3>Confidence</h3>
+            <p>{{ last_confidence }}%</p>
+        </div>
+    </div>
+
+    <!-- 📊 CHART -->
+    <div class="charts">
+        <div class="chart-box">
+            <h3>📊 Predictions by Class</h3>
+            <canvas id="barChart"></canvas>
+        </div>
+    </div>
+
+    <!-- UPLOAD -->
+    <div class="upload-box">
+        <h3>Upload Image</h3>
+
+        <form action="/predict" method="POST" enctype="multipart/form-data">
+            <input type="file" name="image" accept="image/*" onchange="previewImage(this)" required>
+
+            <img id="preview" style="display:none; width:200px; margin-top:10px; border-radius:10px;">
+
+            <br><br>
+            <button type="submit" id="predictBtn">Predict Image</button>
+        </form>
+    </div>
+
+</div>
+
+<!-- CHART JS -->
+<script>
+    const labels = {{ chart_labels | safe }};
+    const values = {{ chart_values | safe }};
+
+    new Chart(document.getElementById('barChart'), {
+        type: 'bar',
+        data: {
+            labels: labels,
+            datasets: [{
+                label: 'Predictions',
+                data: values,
+                backgroundColor: [
+                    '#4CAF50','#2196F3','#FFC107','#FF5722',
+                    '#9C27B0','#00BCD4','#8BC34A','#E91E63',
+                    '#3F51B5','#FF9800'
+                ],
+                borderRadius: 8
+            }]
+        },
+        options: {
+            responsive: true,
+            animation: {
+                duration: 1500
+            },
+            plugins: {
+                legend: { display: false }
+            },
+            scales: {
+                y: {
+                    beginAtZero: true
+                }
+            }
+        }
+    });
+
+    // IMAGE PREVIEW
+    function previewImage(input) {
+        const preview = document.getElementById('preview');
+        preview.src = URL.createObjectURL(input.files[0]);
+        preview.style.display = "block";
+    }
+</script>
+
+{% endblock %}

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Register</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <!-- JS -->
+    <script defer src="{{ url_for('static', filename='js/script.js') }}"></script>
+</head>
+
+<body class="login-body"
+style="
+background:
+linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)),
+url('{{ url_for('static', filename='images/space.jpg') }}')
+no-repeat center center fixed;
+background-size: cover;
+margin:0;
+">
+
+<div class="login-wrapper">
+    <div class="login-card">
+
+        <h2>Create Account ✨</h2>
+        <p class="subtitle">Register to get started</p>
+
+        <!-- FORM --><form action="/register" method="POST" onsubmit="return validateRegisterForm()">
+
+    <!-- Username -->
+    <div class="input-group">
+        <input type="text" name="name" id="username" required>
+        <label>name</label>
+    </div>
+
+    <!-- Email -->
+    <div class="input-group">
+        <input type="email" name="email" id="email" required>
+        <label>Email</label>
+    </div>
+
+    <!-- Password -->
+    <div class="input-group password-group">
+        <input type="password" name="password" id="password" required>
+        <label>Password</label>
+        <span class="toggle-password" onclick="togglePassword()">👁</span>
+    </div>
+
+    <!-- Confirm Password -->
+    <div class="input-group password-group">
+        <input type="password" name="confirm_password" id="confirm_password" required>
+        <label>Confirm Password</label>
+        <span class="toggle-password" onclick="toggleConfirmPassword()">👁</span>
+    </div>
+
+    <!-- ✅ BUTTON INSIDE FORM -->
+    <button type="submit" id="registerBtn">Register</button>
+
+    </form>
+
+        <p class="link">
+            Already have an account?
+            <a href="/login">Login</a>
+        </p>
+
+    </div>
+</div>
+
+<!-- Popup -->
+<div id="popup" class="popup"></div>
+
+</body>
+</html>
